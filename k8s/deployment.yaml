@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchlabels:
+    matchLabels:
       app: flask-app
   template:
     metadata:
@@ -15,7 +15,8 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: sumedhrey03/flask-app:latest
+          image: 612921783534.dkr.ecr.ap-south-1.amazonaws.com/self-healing-cicd-flask-app:d8ecb4a96dba4129bafb271c036ae0edfa5e8312402655c7d7db3c7a2b5ef756
+          imagePullPolicy: Always
           ports:
             - containerPort: 5000
           env:

@@ -48,6 +48,7 @@ jobs:
 
       - name: Build and push Docker image
         run: |
+          IMAGE_TAG=${{ github.sha }}
           docker build -t flask-app:latest -f docker/Dockerfile .
-          docker tag flask-app:latest ${{ secrets.ECR_REPOSITORY }}:latest
-          docker push ${{ secrets.ECR_REPOSITORY }}:latest
+          docker tag flask-app:latest ${{ secrets.ECR_REPOSITORY }}:$IMAGE_TAG
+          docker push ${{ secrets.ECR_REPOSITORY }}:$IMAGE_TAG

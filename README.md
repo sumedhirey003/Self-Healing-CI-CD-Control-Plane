@@ -281,6 +281,7 @@ Heal evaluation: SUCCESS
 ## 👨💻 Author
 
 **Sumedh Hirey**
-DevOps | Cloud | Kubernetes
+
+DevOps | Cloud | Kubernetes | Platform Engineering
 
 ---

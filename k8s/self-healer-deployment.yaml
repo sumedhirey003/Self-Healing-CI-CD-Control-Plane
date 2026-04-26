@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: self-healer
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: self-healer
+  template:
+    metadata:
+      labels:
+        app: self-healer
+    spec:
+      serviceAccountName: self-healer
+      containers:
+        - name: healer
+          image: self-healer:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-u", "/app/self_heal.py"]

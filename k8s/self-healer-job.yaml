@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: self-healer
+  namespace: dev
+spec:
+  template:
+    spec:
+      serviceAccountName: self-healer
+      restartPolicy: Never
+      containers:
+        - name: healer
+          image: self-healer:latest
+          command: ["python", "-u", "/app/self_heal.py"]

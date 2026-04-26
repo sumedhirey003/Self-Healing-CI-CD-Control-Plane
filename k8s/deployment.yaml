@@ -15,22 +15,28 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: 612921783534.dkr.ecr.ap-south-1.amazonaws.com/self-healing-cicd-flask-app:d8ecb4a96dba4129bafb271c036ae0edfa5e8312402655c7d7db3c7a2b5ef756
-          imagePullPolicy: Always
+          image: flask-app:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
           env:
             - name: FAIL_HEALTH
-              value: "false"
+              valueFrom:
+                configMapKeyRef:
+                  name: flask-config
+                  key: FAIL_HEALTH
           readinessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 5
             periodSeconds: 5
+            failureThreshold: 2
+
           livenessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 10
-            periodSeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2

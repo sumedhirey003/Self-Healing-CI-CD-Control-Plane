@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: self-healer
+  namespace: dev
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: self-healer
+  namespace: dev
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "configmaps", "namespaces"]
+    verbs: ["get", "list", "watch", "patch"]
+
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: self-healer
+  namespace: dev
+subjects:
+  - kind: ServiceAccount
+    name: self-healer
+roleRef:
+  kind: Role
+  name: self-healer
+  apiGroup: rbac.authorization.k8s.io
